@@ -14,13 +14,14 @@ app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
     allow_origins=CORS_ORIGINS,
+    allow_origin_regex=r"https://.*\.vercel\.app|http://localhost:\d+",
     allow_methods=["*"],
     allow_headers=["*"],
     expose_headers=["*"],
 )
 
-app.include_router(public_router) # public health check
-app.include_router(auth_router)   # public (no auth required)
+app.include_router(public_router)  # public health check
+app.include_router(auth_router)    # public (no auth required)
 app.include_router(router)         # all other /api/* — protected via dependency
 
 logging.basicConfig(
